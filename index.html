@@ -2,13 +2,564 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Política de Privacidad</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Política de Privacidad · App Latitud Propiedades</title>
+  <meta name="description" content="Política de privacidad de la aplicación móvil Latitud Propiedades: qué datos se tratan, dónde se guardan y cómo ejercer tus derechos.">
+  <meta name="theme-color" content="#182635">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #182635;
+      --navy-deep: #0B1520;
+      --crimson: #BE1D2D;
+      --crimson-deep: #680D17;
+      --cobalt: #0D62B7;
+      --bg: #F8F9FB;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #657786;
+      --line: #E5E7EB;
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      font-family: "Franklin Gothic", "Libre Franklin", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    a { color: var(--cobalt); text-underline-offset: 3px; }
+
+    /* ---------- Encabezado (mismo lenguaje que la app) ---------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: calc(28px + env(safe-area-inset-top)) 20px 56px;
+      background:
+        radial-gradient(120% 90% at 50% 0%, rgba(190, 29, 45, 0.22) 0%, rgba(190, 29, 45, 0) 60%),
+        linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+      text-align: center;
+      color: #fff;
+    }
+
+    /* Arco rojo inspirado en el logo */
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -268px;
+      width: 760px;
+      height: 300px;
+      transform: translateX(-50%);
+      border-top: 3px solid rgba(190, 29, 45, 0.55);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .logo-capsule {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 22px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 0.8px solid rgba(255, 255, 255, 0.6);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    .logo-capsule img { display: block; height: 44px; width: auto; }
+
+    .logo-fallback {
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--navy);
+      font-size: 18px;
+    }
+
+    .hero h1 {
+      margin: 34px 0 8px;
+      font-size: clamp(28px, 6vw, 40px);
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      line-height: 1.05;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero p {
+      margin: 0 auto;
+      max-width: 560px;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 15px;
+    }
+
+    .updated {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 0.8px solid rgba(255, 255, 255, 0.22);
+      font-size: 12.5px;
+      letter-spacing: 0.4px;
+    }
+
+    /* ---------- Contenido ---------- */
+    main {
+      max-width: 820px;
+      margin: -28px auto 0;
+      padding: 0 18px 56px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .summary-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .summary-card .icon {
+      flex: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
+    }
+
+    .summary-card:nth-child(2) .icon { background: linear-gradient(135deg, #0D62B7, #063363); }
+    .summary-card:nth-child(3) .icon { background: linear-gradient(135deg, #252B33, #14181D); }
+    .summary-card:nth-child(4) .icon { background: linear-gradient(135deg, #1F8A5B, #0F5136); }
+
+    .summary-card svg { width: 20px; height: 20px; }
+
+    .summary-card strong {
+      display: block;
+      color: var(--navy);
+      font-size: 14.5px;
+      line-height: 1.3;
+      margin-bottom: 2px;
+    }
+
+    .summary-card span { color: var(--muted); font-size: 13px; line-height: 1.4; }
+
+    .toc {
+      margin: 26px 0 8px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .toc::-webkit-scrollbar { display: none; }
+
+    .toc a {
+      flex: none;
+      text-decoration: none;
+      color: var(--navy);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .toc a:hover { border-color: var(--crimson); color: var(--crimson); }
+
+    section {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      margin-top: 14px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      scroll-margin-top: 16px;
+    }
+
+    section h2 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 14px;
+      color: var(--navy);
+      font-size: 20px;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    section h2 .num {
+      flex: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #FDECEE;
+      color: var(--crimson);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+    }
+
+    section h3 {
+      margin: 20px 0 6px;
+      color: var(--navy);
+      font-size: 16px;
+    }
+
+    section p { margin: 0 0 12px; }
+    section p:last-child { margin-bottom: 0; }
+
+    ul.clean { margin: 6px 0 12px; padding: 0; list-style: none; }
+
+    ul.clean li {
+      position: relative;
+      padding-left: 22px;
+      margin: 8px 0;
+    }
+
+    ul.clean li::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 0.62em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--crimson);
+    }
+
+    ul.no li::before { background: #94A3B8; }
+
+    .table-wrap { overflow-x: auto; margin: 8px -4px 4px; }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 14.5px;
+      min-width: 520px;
+    }
+
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 12px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-weight: 700;
+      background: #F8FAFC;
+    }
+
+    th:first-child { border-top-left-radius: 12px; }
+    th:last-child { border-top-right-radius: 12px; }
+    tr:last-child td { border-bottom: none; }
+    td:first-child { font-weight: 600; color: var(--navy); }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #ECFDF5;
+      color: #047857;
+      white-space: nowrap;
+    }
+
+    .tag.ext { background: #EFF6FF; color: #1D4ED8; }
+
+    .note {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+      color: #334155;
+      font-size: 14.5px;
+    }
+
+    .contact {
+      text-align: center;
+      background:
+        radial-gradient(120% 120% at 50% 0%, rgba(190, 29, 45, 0.18) 0%, rgba(190, 29, 45, 0) 60%),
+        linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+      color: #fff;
+    }
+
+    .contact h2 { justify-content: center; color: #fff; }
+    .contact h2 .num { background: rgba(255, 255, 255, 0.14); color: #fff; }
+    .contact p { color: rgba(255, 255, 255, 0.85); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--crimson);
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn svg { width: 18px; height: 18px; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 0 20px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    footer a { color: var(--muted); }
+
+    @media (max-width: 600px) {
+      .summary { grid-template-columns: 1fr; }
+      section { padding: 22px 18px; }
+
+      /* Tabla como tarjetas apiladas en el celular */
+      .table-wrap { margin: 8px 0 4px; overflow: visible; }
+      table, tbody, tr, td { display: block; width: 100%; min-width: 0; }
+      thead { display: none; }
+      tr {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 6px 14px;
+        margin-bottom: 10px;
+        background: #FCFCFD;
+      }
+      td { border: none; padding: 8px 0; }
+      td + td { border-top: 1px dashed var(--line); }
+      td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+      .tag { white-space: normal; }
+    }
+
+    @media print {
+      .toc { display: none; }
+      .hero, .contact { background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      section { box-shadow: none; border: 1px solid var(--line); break-inside: avoid; }
+    }
+  </style>
 </head>
 <body>
-  <h1>Política de Privacidad</h1>
-  <p>Esta aplicación no recopila, almacena ni comparte información personal del usuario. 
-  La app no utiliza cookies ni servicios de terceros con fines publicitarios o analíticos.</p>
-  <p>Ante cualquier duda, puede contactarse con el desarrollador a través del correo: info@latitudpropiedades.com.ar</p>
+
+  <header class="hero">
+    <div class="logo-capsule">
+      <img src="data:image/png;base64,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" alt="Latitud Propiedades"
+           onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-fallback',textContent:'LATITUD PROPIEDADES'}))">
+    </div>
+    <h1>Política de Privacidad</h1>
+    <p>Cómo la app de Latitud Propiedades trata tu información, explicado de forma simple.</p>
+    <span class="updated">Última actualización: 3 de diciembre de 2026</span>
+  </header>
+
+  <main>
+
+    <!-- Resumen rápido -->
+    <div class="summary" aria-label="Resumen">
+      <div class="summary-card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+        </div>
+        <div><strong>Sin publicidad ni analítica</strong><span>No usamos herramientas de seguimiento, publicidad ni estadísticas de uso.</span></div>
+      </div>
+      <div class="summary-card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </div>
+        <div><strong>Tus claves, solo en tu teléfono</strong><span>Si guardás tu cuenta de GEXION, queda cifrada en tu dispositivo.</span></div>
+      </div>
+      <div class="summary-card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/><circle cx="12" cy="12" r="9"/></svg>
+        </div>
+        <div><strong>Solo permiso de Internet</strong><span>La app no accede a tu ubicación, contactos, cámara ni micrófono.</span></div>
+      </div>
+      <div class="summary-card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <div><strong>No vendemos datos</strong><span>No vendemos ni cedemos tu información a terceros.</span></div>
+      </div>
+    </div>
+
+    <!-- Índice -->
+    <nav class="toc" aria-label="Índice">
+      <a href="#responsable">Responsable</a>
+      <a href="#datos">Qué datos</a>
+      <a href="#terceros">Sitios y servicios externos</a>
+      <a href="#permisos">Permisos</a>
+      <a href="#seguridad">Seguridad</a>
+      <a href="#conservacion">Conservación y borrado</a>
+      <a href="#derechos">Tus derechos</a>
+      <a href="#menores">Menores</a>
+      <a href="#cambios">Cambios</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <section id="responsable">
+      <h2><span class="num">1</span>Quién es responsable</h2>
+      <p>Esta política se aplica a la aplicación móvil <strong>Latitud Propiedades</strong> para Android e iOS (en adelante, “la app”), desarrollada para Latitud Propiedades, inmobiliaria con oficina en Deloqui y Onas, Ushuaia, Tierra del Fuego, Argentina.</p>
+      <p>La app es una puerta de acceso a los servicios de la inmobiliaria: permite ver propiedades en venta y alquiler, contactarnos e ingresar al portal de clientes GEXION.</p>
+    </section>
+
+    <section id="datos">
+      <h2><span class="num">2</span>Qué información trata la app</h2>
+      <p>La app <strong>no requiere crear una cuenta</strong> y nosotros no recibimos ni guardamos en servidores propios ningún dato personal a través de ella. Esto es todo lo que la app maneja:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Información</th><th>Dónde queda</th><th>Para qué</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Información">Usuario y contraseña del portal GEXION <em>(opcional)</em></td>
+              <td data-label="Dónde queda"><span class="tag">Solo en tu dispositivo, cifrado</span></td>
+              <td data-label="Para qué">Completar el ingreso al portal con un toque. Solo se guardan si vos elegís hacerlo.</td>
+            </tr>
+            <tr>
+              <td data-label="Información">Contador de aperturas de la app</td>
+              <td data-label="Dónde queda"><span class="tag">Solo en tu dispositivo</span></td>
+              <td data-label="Para qué">Decidir cuándo mostrar la invitación oficial de Apple o Google para calificar la app.</td>
+            </tr>
+            <tr>
+              <td data-label="Información">Documentos PDF que abrís desde GEXION</td>
+              <td data-label="Dónde queda"><span class="tag">Archivo temporal en tu dispositivo</span></td>
+              <td data-label="Para qué">Mostrarte el documento y permitirte compartirlo o guardarlo si lo decidís.</td>
+            </tr>
+            <tr>
+              <td data-label="Información">Navegación en las secciones de propiedades y en GEXION</td>
+              <td data-label="Dónde queda"><span class="tag ext">Sitios externos</span></td>
+              <td data-label="Para qué">Ver el contenido de esos sitios. Ver el punto 3.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Lo que la app no hace</h3>
+      <ul class="clean no">
+        <li>No accede a tu ubicación, contactos, fotos, cámara ni micrófono.</li>
+        <li>No incluye publicidad ni herramientas de analítica o seguimiento.</li>
+        <li>No envía notificaciones push.</li>
+        <li>No vende, alquila ni cede información personal.</li>
+      </ul>
+    </section>
+
+    <section id="terceros">
+      <h2><span class="num">3</span>Sitios y servicios externos</h2>
+      <p>Algunas funciones muestran contenido o abren servicios que no controla la app. Cada uno tiene su propia política de privacidad:</p>
+      <ul class="clean">
+        <li><strong>Sitio web de Latitud Propiedades</strong> (latitudpropiedades.com.ar): las secciones Ventas, Alquileres y los accesos rápidos muestran páginas de nuestro sitio. Como cualquier sitio, puede usar cookies técnicas y verificaciones de seguridad de su proveedor de hosting.</li>
+        <li><strong>Portal de clientes GEXION</strong> (gexion.com.ar): es un servicio de un tercero. Los datos que cargues o consultes allí (por ejemplo, contratos o comprobantes) los trata GEXION según sus propias condiciones. La app solo lo muestra.</li>
+        <li><strong>Google reCAPTCHA</strong>: algunos formularios web pueden usarlo para prevenir abusos.</li>
+        <li><strong>WhatsApp, teléfono, correo, mapas y redes sociales</strong>: cuando tocás un botón de contacto, la app abre la aplicación correspondiente. Lo que envíes desde allí se rige por la política de ese servicio.</li>
+        <li><strong>Calificación en las tiendas</strong>: la invitación para calificar usa el sistema oficial de Apple (App Store) o Google (Google Play).</li>
+      </ul>
+    </section>
+
+    <section id="permisos">
+      <h2><span class="num">4</span>Permisos del dispositivo</h2>
+      <p>La app solo solicita acceso a <strong>Internet</strong>, necesario para cargar las propiedades y el portal de clientes.</p>
+      <p>En iPhone, si elegís guardar en tu galería una imagen o documento desde el menú Compartir, el sistema puede pedirte permiso para agregar contenido a Fotos. Ese permiso lo otorgás vos y la app no lee tu galería.</p>
+    </section>
+
+    <section id="seguridad">
+      <h2><span class="num">5</span>Seguridad</h2>
+      <ul class="clean">
+        <li>Las credenciales de GEXION se guardan con el almacenamiento seguro del sistema: <strong>Llavero (Keychain)</strong> en iPhone y <strong>almacenamiento cifrado con Android Keystore</strong> en Android.</li>
+        <li>Toda la comunicación con los sitios se realiza mediante conexiones cifradas (HTTPS).</li>
+        <li>La app solo se comunica de forma directa con los dominios de GEXION para el funcionamiento del portal, y no registra datos de navegación.</li>
+      </ul>
+    </section>
+
+    <section id="conservacion">
+      <h2><span class="num">6</span>Conservación y borrado</h2>
+      <p>Como la información queda en tu dispositivo, vos tenés el control:</p>
+      <ul class="clean">
+        <li>Podés eliminar una cuenta guardada de GEXION en cualquier momento desde el gestor de cuentas dentro de la sección Clientes.</li>
+        <li>Los PDF se guardan en la carpeta temporal de la app, que el sistema operativo limpia periódicamente.</li>
+        <li>Al desinstalar la app se borra toda la información que haya guardado en tu dispositivo.</li>
+      </ul>
+    </section>
+
+    <section id="derechos">
+      <h2><span class="num">7</span>Tus derechos</h2>
+      <p>De acuerdo con la Ley N.° 25.326 de Protección de los Datos Personales de la República Argentina, tenés derecho a acceder, rectificar, actualizar y solicitar la supresión de tus datos personales. Para ejercerlos, escribinos al correo indicado al final.</p>
+      <p>La <strong>Agencia de Acceso a la Información Pública (AAIP)</strong>, en su carácter de órgano de control de la Ley N.° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.</p>
+      <div class="note">Para datos que estén en el portal GEXION o en otros servicios externos, también podés dirigirte directamente a esos proveedores.</div>
+    </section>
+
+    <section id="menores">
+      <h2><span class="num">8</span>Menores de edad</h2>
+      <p>La app está dirigida a personas mayores de edad interesadas en servicios inmobiliarios. No está diseñada para niños ni recopila a sabiendas información de menores.</p>
+    </section>
+
+    <section id="cambios">
+      <h2><span class="num">9</span>Cambios en esta política</h2>
+      <p>Podemos actualizar esta política cuando cambie la app o la normativa. Vas a encontrar siempre la versión vigente en esta página, con su fecha de última actualización.</p>
+    </section>
+
+    <section id="contacto" class="contact">
+      <h2><span class="num">10</span>Contacto</h2>
+      <p>¿Tenés dudas sobre esta política o querés ejercer tus derechos? Escribinos y te respondemos a la brevedad.</p>
+      <a class="btn" href="mailto:info@latitudpropiedades.com.ar?subject=Consulta%20sobre%20privacidad%20-%20App%20Latitud%20Propiedades">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        info@latitudpropiedades.com.ar
+      </a>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Latitud Propiedades · Ushuaia, Tierra del Fuego ·
+    <a href="https://www.latitudpropiedades.com.ar/">latitudpropiedades.com.ar</a>
+  </footer>
+
 </body>
 </html>
